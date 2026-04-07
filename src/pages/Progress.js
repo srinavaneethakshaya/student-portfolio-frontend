@@ -27,7 +27,7 @@ const dummyCourseData = [
 function Progress() {
   const navigate = useNavigate();
   const [progressData, setProgressData] = useState(dummyProgressData);
-  const [courseData, setCourseData] = useState(dummyCourseData);
+  const [courseData] = useState(dummyCourseData);
 
   useEffect(() => {
     fetch("http://localhost:8081/api/progress")
