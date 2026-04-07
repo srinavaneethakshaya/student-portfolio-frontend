@@ -1,7 +1,7 @@
-import axios from 'axios';
+import axios from "axios";
 
 const API = axios.create({
-  baseURL: 'http://localhost:8081',
+  baseURL: "https://student-portfolio-backend-production.up.railway.app/api"
 });
 
 export default API;
