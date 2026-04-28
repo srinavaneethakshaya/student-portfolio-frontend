@@ -12,7 +12,7 @@ function ManageStudents() {
 
   const fetchStudents = async () => {
     try {
-      const res = await fetch("http://localhost:8081/api/students");
+      const res = await fetch("http://localhost:8080/api/students");
       const text = await res.text();
       console.log("RAW STUDENTS RESPONSE:", text);
 
@@ -72,7 +72,7 @@ function ManageStudents() {
     const updatedStudent = updatedStudents.find((s) => s.id === studentId);
 
     try {
-      await fetch(`http://localhost:8081/api/students/${studentId}`, {
+      await fetch(`http://localhost:8080/api/students/${studentId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedStudent),
@@ -102,7 +102,7 @@ function ManageStudents() {
     const updatedStudent = updatedStudents.find((s) => s.id === selectedStudent.id);
 
     try {
-      await fetch(`http://localhost:8081/api/students/${selectedStudent.id}`, {
+      await fetch(`http://localhost:8080/api/students/${selectedStudent.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedStudent),

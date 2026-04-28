@@ -27,7 +27,7 @@ function AdminFeedback() {
 
   // ✅ FETCH FROM BACKEND
   useEffect(() => {
-    fetch("http://localhost:8081/api/feedback")
+    fetch("http://localhost:8080/api/feedback")
       .then((res) => res.json())
       .then((data) => setFeedbackList(data))
       .catch((err) => console.error(err));
@@ -42,7 +42,7 @@ function AdminFeedback() {
   const handleReply = async (id) => {
     try {
       const response = await fetch(
-        `http://localhost:8081/api/feedback/${id}`,
+        `http://localhost:8080/api/feedback/${id}`,
         {
           method: "PUT",
           headers: {

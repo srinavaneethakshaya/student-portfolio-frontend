@@ -16,6 +16,7 @@ import Progress from "./pages/Progress";
 import Projects from "./pages/Projects";
 import Achievements from "./pages/Achievements";
 import Settings from "./pages/Settings";
+import StudentFeedback from "./pages/StudentFeedback";
 
 import PortfolioProject from "./pages/PortfolioProject";
 import ELearning from "./pages/ELearning";
@@ -35,17 +36,14 @@ function App() {
   return (
     <Router>
       <Routes>
-        {/* Authentication */}
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Login />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
 
-        {/* Dashboards */}
         <Route path="/student-dashboard" element={<StudentDashboard />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
 
-        {/* Admin Routes */}
         <Route path="/admin/manage-students" element={<ManageStudents />} />
         <Route path="/admin/manage-courses" element={<ManageCourses />} />
         <Route path="/admin/assign-tasks" element={<AssignTasks />} />
@@ -56,7 +54,6 @@ function App() {
         <Route path="/admin/achievements" element={<Achievements />} />
         <Route path="/admin/settings" element={<AdminSettings />} />
 
-        {/* Student Pages */}
         <Route path="/student/portfolio" element={<Portfolio />} />
         <Route path="/student/courses" element={<Courses />} />
         <Route path="/student/assignments" element={<Assignments />} />
@@ -66,8 +63,8 @@ function App() {
         <Route path="/student/achievements" element={<Achievements />} />
         <Route path="/student/settings" element={<Settings />} />
         <Route path="/student/manage-projects" element={<ManageProjects />} />
+        <Route path="/student/feedback" element={<StudentFeedback />} />
 
-        {/* Student Projects */}
         <Route path="/student/projects" element={<Projects />} />
         <Route path="/student/projects/portfolio" element={<PortfolioProject />} />
         <Route path="/student/projects/elearning" element={<ELearning />} />

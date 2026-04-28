@@ -8,7 +8,7 @@ function Settings() {
 
   // ✅ LOAD SETTINGS FROM BACKEND
   useEffect(() => {
-    fetch("http://localhost:8081/api/settings")
+    fetch("http://localhost:8080/api/settings")
       .then((res) => res.json())
       .then((data) => {
         setTheme(data.theme);
@@ -20,7 +20,7 @@ function Settings() {
   // ✅ SAVE SETTINGS TO BACKEND
   const saveSettings = async (newTheme, newNotifications) => {
     try {
-      await fetch("http://localhost:8081/api/settings", {
+      await fetch("http://localhost:8080/api/settings", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

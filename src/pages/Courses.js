@@ -8,11 +8,39 @@ function Courses() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8081/api/manage-courses")
+    fetch("http://localhost:8080/api/manage-courses")
       .then((res) => res.json())
       .then((data) => setCourses(data))
       .catch((err) => console.error(err));
+      
   }, []);
+
+  const handleEnroll = async (course) => {
+    try {
+      const response = await fetch("http://localhost:8080/api/enrollments", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          courseId: course.id,
+          courseCode: course.code,
+          courseTitle: course.title,
+          studentName: "Student",
+          status: "Enrolled",
+        }),
+      });
+
+      if (response.ok) {
+        alert(`✅ Enrolled successfully in ${course.title}`);
+      } else {
+        alert("❌ Enrollment failed");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("❌ Backend endpoint not found for enrollment");
+    }
+  };
 
   const filteredCourses = courses.filter(
     (course) =>
@@ -53,13 +81,21 @@ function Courses() {
                 <h3>{course.title}</h3>
                 <span className="course-code">{course.code}</span>
               </div>
+
               <p className="course-desc">
                 {course.description || course.desc}
               </p>
+
               <p style={{ fontSize: "13px", color: "#6b7280" }}>
                 📂 {course.category} | 🎯 {course.level}
               </p>
-              <button className="enroll-btn">🚀 Enroll Now</button>
+
+              <button
+                className="enroll-btn"
+                onClick={() => handleEnroll(course)}
+              >
+                🚀 Enroll Now
+              </button>
             </div>
           ))
         ) : (

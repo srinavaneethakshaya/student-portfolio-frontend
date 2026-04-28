@@ -7,7 +7,7 @@ function PortfolioProject() {
   const [project, setProject] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:8081/api/manage-projects")
+    fetch("http://localhost:8080/api/manage-projects")
       .then((res) => res.json())
       .then((data) => {
         const found = data.find(p =>

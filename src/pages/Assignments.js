@@ -8,7 +8,7 @@ function Assignments() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8081/api/tasks")
+    fetch("http://localhost:8080/api/tasks")
       .then((res) => res.json())
       .then((data) => setAssignments(data))
       .catch((err) => console.error(err));

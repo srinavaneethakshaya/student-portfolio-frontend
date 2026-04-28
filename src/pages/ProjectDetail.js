@@ -9,7 +9,7 @@ function ProjectDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:8081/api/manage-projects/${id}`)
+    fetch(`http://localhost:8080/api/manage-projects/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setProject(data);

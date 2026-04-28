@@ -8,7 +8,7 @@ function Reports() {
 
   useEffect(() => {
     // ✅ Student stats
-    fetch("http://localhost:8081/api/students")
+    fetch("http://localhost:8080/api/students")
       .then((res) => res.json())
       .then((data) => {
         if (!data || data.length === 0) return;
@@ -30,7 +30,7 @@ function Reports() {
       .catch((err) => console.error("Students error:", err));
 
     // ✅ Course stats
-    fetch("http://localhost:8081/api/manage-courses")
+    fetch("http://localhost:8080/api/manage-courses")
       .then((res) => res.json())
       .then((data) => {
         if (!data || data.length === 0) return;
@@ -46,7 +46,7 @@ function Reports() {
       .catch((err) => console.error("Courses error:", err));
 
     // ✅ Task stats
-    fetch("http://localhost:8081/api/tasks")
+    fetch("http://localhost:8080/api/tasks")
       .then((res) => res.json())
       .then((data) => {
         if (!data || data.length === 0) return;

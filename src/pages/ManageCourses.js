@@ -23,7 +23,7 @@ function ManageCourses() {
   }, []);
 
   const fetchCourses = () => {
-    fetch("http://localhost:8081/api/manage-courses")
+    fetch("http://localhost:8080/api/manage-courses")
       .then((res) => res.json())
       .then((data) => setCourses(data))
       .catch((err) => console.error(err));
@@ -47,7 +47,7 @@ function ManageCourses() {
       if (editingCourse) {
         // ✅ UPDATE
         await fetch(
-          `http://localhost:8081/api/manage-courses/${editingCourse.id}`,
+          `http://localhost:8080/api/manage-courses/${editingCourse.id}`,
           {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
@@ -57,7 +57,7 @@ function ManageCourses() {
         setToast("Course updated successfully!");
       } else {
         // ✅ ADD
-        await fetch("http://localhost:8081/api/manage-courses", {
+        await fetch("http://localhost:8080/api/manage-courses", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
@@ -91,7 +91,7 @@ function ManageCourses() {
   // 🗑 DELETE
   const handleDelete = async (id) => {
     try {
-      await fetch(`http://localhost:8081/api/manage-courses/${id}`, {
+      await fetch(`http://localhost:8080/api/manage-courses/${id}`, {
         method: "DELETE",
       });
 

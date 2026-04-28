@@ -20,7 +20,7 @@ function ManageProjects() {
   }, []);
 
   const fetchProjects = () => {
-    fetch("http://localhost:8081/api/manage-projects")
+    fetch("http://localhost:8080/api/manage-projects")
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
@@ -55,13 +55,13 @@ function ManageProjects() {
 
     try {
       if (edit) {
-        await fetch(`http://localhost:8081/api/manage-projects/${edit.id}`, {
+        await fetch(`http://localhost:8080/api/manage-projects/${edit.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
       } else {
-        await fetch("http://localhost:8081/api/manage-projects", {
+        await fetch("http://localhost:8080/api/manage-projects", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -88,7 +88,7 @@ function ManageProjects() {
 
   const deleteProject = async (id) => {
     try {
-      await fetch(`http://localhost:8081/api/manage-projects/${id}`, {
+      await fetch(`http://localhost:8080/api/manage-projects/${id}`, {
         method: "DELETE",
       });
 

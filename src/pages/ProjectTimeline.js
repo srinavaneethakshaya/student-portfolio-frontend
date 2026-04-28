@@ -21,7 +21,7 @@ function ProjectTimeline() {
 
   const fetchProjects = async () => {
     try {
-      const res = await fetch("http://localhost:8081/api/manage-projects");
+      const res = await fetch("http://localhost:8080/api/manage-projects");
       const text = await res.text();
       console.log("RAW RESPONSE:", text);
 

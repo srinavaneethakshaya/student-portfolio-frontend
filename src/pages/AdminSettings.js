@@ -15,7 +15,7 @@ function AdminSettings() {
 
   // ✅ FETCH SETTINGS FROM BACKEND
   useEffect(() => {
-    fetch("http://localhost:8081/api/admin-settings")
+    fetch("http://localhost:8080/api/admin-settings")
       .then((res) => res.json())
       .then((data) => {
         if (data.length > 0) {
@@ -50,14 +50,14 @@ function AdminSettings() {
     try {
       if (settingsId) {
         // UPDATE
-        await fetch(`http://localhost:8081/api/admin-settings/${settingsId}`, {
+        await fetch(`http://localhost:8080/api/admin-settings/${settingsId}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
       } else {
         // CREATE
-        const res = await fetch("http://localhost:8081/api/admin-settings", {
+        const res = await fetch("http://localhost:8080/api/admin-settings", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),

@@ -17,7 +17,7 @@ function ProjectKanban() {
 
   // ✅ FETCH FROM BACKEND
   useEffect(() => {
-    fetch("http://localhost:8081/api/kanban")
+    fetch("http://localhost:8080/api/kanban")
       .then((res) => res.json())
       .then((data) => {
         setColumns({
@@ -60,7 +60,7 @@ function ProjectKanban() {
 
     // 🔥 UPDATE BACKEND STATUS
     try {
-      await fetch(`http://localhost:8081/api/kanban/${draggedItem.id}`, {
+      await fetch(`http://localhost:8080/api/kanban/${draggedItem.id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
