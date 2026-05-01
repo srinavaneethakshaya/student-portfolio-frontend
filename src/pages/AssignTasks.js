@@ -21,7 +21,7 @@ function AssignTasks() {
   }, []);
 
   const fetchTasks = () => {
-    fetch("http://localhost:8080/api/tasks")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/tasks")
       .then((res) => res.json())
       .then((data) => setTasks(data))
       .catch((err) => console.error(err));
@@ -39,14 +39,14 @@ function AssignTasks() {
     try {
       if (editTask) {
         // ✅ UPDATE
-        await fetch(`http://localhost:8080/api/tasks/${editTask.id}`, {
+        await fetch(`https://student-portfolio-backend-production.up.railway.app/api/tasks/${editTask.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
         });
       } else {
         // ✅ ADD
-        await fetch("http://localhost:8080/api/tasks", {
+        await fetch("https://student-portfolio-backend-production.up.railway.app/api/tasks", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(form),
@@ -75,7 +75,7 @@ function AssignTasks() {
   // 🗑 DELETE
   const deleteTask = async (id) => {
     try {
-      await fetch(`http://localhost:8080/api/tasks/${id}`, {
+      await fetch(`https://student-portfolio-backend-production.up.railway.app/api/tasks/${id}`, {
         method: "DELETE",
       });
 

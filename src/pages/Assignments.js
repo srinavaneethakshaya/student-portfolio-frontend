@@ -8,7 +8,7 @@ function Assignments() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/tasks")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/tasks")
       .then((res) => res.json())
       .then((data) => setAssignments(data))
       .catch((err) => console.error(err));

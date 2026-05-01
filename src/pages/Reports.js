@@ -8,7 +8,7 @@ function Reports() {
 
   useEffect(() => {
     // ✅ Student stats
-    fetch("http://localhost:8080/api/students")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/students")
       .then((res) => res.json())
       .then((data) => {
         if (!data || data.length === 0) return;
@@ -30,7 +30,7 @@ function Reports() {
       .catch((err) => console.error("Students error:", err));
 
     // ✅ Course stats
-    fetch("http://localhost:8080/api/manage-courses")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/manage-courses")
       .then((res) => res.json())
       .then((data) => {
         if (!data || data.length === 0) return;
@@ -46,7 +46,7 @@ function Reports() {
       .catch((err) => console.error("Courses error:", err));
 
     // ✅ Task stats
-    fetch("http://localhost:8080/api/tasks")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/tasks")
       .then((res) => res.json())
       .then((data) => {
         if (!data || data.length === 0) return;

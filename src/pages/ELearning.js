@@ -7,7 +7,7 @@ function ELearning() {
   const [project, setProject] = useState(null);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/manage-projects")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/manage-projects")
       .then((res) => res.json())
       .then((data) => {
         const found = data.find(p =>

@@ -30,7 +30,7 @@ function Progress() {
   const [courseData] = useState(dummyCourseData);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/progress")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/progress")
       .then((res) => res.json())
       .then((data) => {
         if (data && data.length > 0) {

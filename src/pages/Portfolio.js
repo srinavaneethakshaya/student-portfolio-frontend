@@ -14,7 +14,7 @@ function Portfolio() {
 
   // ✅ Load saved portfolio from backend when page opens
   useEffect(() => {
-    fetch("http://localhost:8080/api/portfolio")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/portfolio")
       .then((res) => res.json())
       .then((data) => {
         if (data && data.length > 0) {
@@ -47,7 +47,7 @@ function Portfolio() {
 
       if (savedId) {
         // ✅ UPDATE existing portfolio
-        response = await fetch(`http://localhost:8080/api/portfolio/${savedId}`, {
+        response = await fetch(`https://student-portfolio-backend-production.up.railway.app/api/portfolio/${savedId}`, {
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
@@ -56,7 +56,7 @@ function Portfolio() {
         });
       } else {
         // ✅ CREATE new portfolio
-        response = await fetch("http://localhost:8080/api/portfolio", {
+        response = await fetch("https://student-portfolio-backend-production.up.railway.app/api/portfolio", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

@@ -25,7 +25,7 @@ function Achievements() {
   }, []);
 
   const fetchAchievements = () => {
-    fetch("http://localhost:8080/api/achievements")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/achievements")
       .then((res) => res.json())
       .then((data) => setAchievements(data))
       .catch((err) => console.error(err));
@@ -73,7 +73,7 @@ function Achievements() {
     };
 
     try {
-      const response = await fetch("http://localhost:8080/api/achievements", {
+      const response = await fetch("https://student-portfolio-backend-production.up.railway.app/api/achievements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newAch),
@@ -100,7 +100,7 @@ function Achievements() {
   const handleDelete = async (id) => {
     if (!window.confirm("Delete this achievement?")) return;
     try {
-      await fetch(`http://localhost:8080/api/achievements/${id}`, {
+      await fetch(`https://student-portfolio-backend-production.up.railway.app/api/achievements/${id}`, {
         method: "DELETE",
       });
       setAchievements((prev) => prev.filter((a) => a.id !== id));

@@ -8,7 +8,7 @@ function Courses() {
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/manage-courses")
+    fetch("https://student-portfolio-backend-production.up.railway.app/api/manage-courses")
       .then((res) => res.json())
       .then((data) => setCourses(data))
       .catch((err) => console.error(err));
@@ -17,7 +17,7 @@ function Courses() {
 
   const handleEnroll = async (course) => {
     try {
-      const response = await fetch("http://localhost:8080/api/enrollments", {
+      const response = await fetch("https://student-portfolio-backend-production.up.railway.app/api/enrollments", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

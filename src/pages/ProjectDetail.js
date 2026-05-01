@@ -9,7 +9,7 @@ function ProjectDetail() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`http://localhost:8080/api/manage-projects/${id}`)
+    fetch(`https://student-portfolio-backend-production.up.railway.app/api/manage-projects/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setProject(data);

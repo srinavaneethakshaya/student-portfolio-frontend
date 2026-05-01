@@ -23,7 +23,7 @@ function StudentFeedback() {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:8080/api/feedback", {
+      const response = await fetch("https://student-portfolio-backend-production.up.railway.app/api/feedback", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
